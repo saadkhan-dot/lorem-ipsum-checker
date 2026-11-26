@@ -1,0 +1,36 @@
+[2026-11-25 19:28:38] [INFO] === WORKER STARTED ===
+[2026-11-25 19:28:38] [INFO] Status changed to: detecting_sitemap
+[2026-11-25 19:28:38] [INFO] Searching for sitemaps and website URLs...
+[2026-11-25 19:28:38] [INFO] Starting sitemap discovery for: https://www.stelacare.com/
+[2026-11-25 19:28:38] [INFO] Checking robots.txt: https://www.stelacare.com/robots.txt
+[2026-11-25 19:28:41] [WARNING] Ignoring unsafe/out-of-scope sitemap in robots.txt (https://stelacare.com/sitemap_index.xml): URL is outside allowed target scope
+[2026-11-25 19:28:41] [INFO] Checking sitemap location: https://www.stelacare.com/sitemap.xml
+[2026-11-25 19:28:42] [INFO] Checking sitemap location: https://www.stelacare.com/sitemap_index.xml
+[2026-11-25 19:28:43] [INFO] Parsing sitemap index (depth 0): https://www.stelacare.com/sitemap_index.xml
+[2026-11-25 19:28:43] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/post-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:43] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/page-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:43] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/portfolio-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:43] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/product-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:43] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/category-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:43] [INFO] Checking sitemap location: https://www.stelacare.com/sitemap-index.xml
+[2026-11-25 19:28:45] [INFO] Checking sitemap location: https://www.stelacare.com/sitemap.txt
+[2026-11-25 19:28:47] [INFO] Checking sitemap location: https://www.stelacare.com/sitemaps/sitemap.xml
+[2026-11-25 19:28:49] [INFO] Checking sitemap location: https://www.stelacare.com/wp-sitemap.xml
+[2026-11-25 19:28:51] [INFO] Parsing sitemap index (depth 0): https://www.stelacare.com/wp-sitemap.xml
+[2026-11-25 19:28:51] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/post-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:51] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/page-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:51] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/portfolio-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:51] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/product-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:51] [WARNING] Skipping unsafe/out-of-scope child sitemap https://stelacare.com/category-sitemap.xml: URL is outside allowed target scope
+[2026-11-25 19:28:51] [INFO] Checking sitemap location: https://www.stelacare.com/sitemap1.xml
+[2026-11-25 19:28:52] [INFO] Checking sitemap location: https://www.stelacare.com/sitemap.xml.gz
+[2026-11-25 19:28:54] [INFO] Checking feed: https://www.stelacare.com/feed
+[2026-11-25 19:28:55] [INFO] Checking feed: https://www.stelacare.com/rss.xml
+[2026-11-25 19:28:56] [INFO] Checking feed: https://www.stelacare.com/atom.xml
+[2026-11-25 19:28:58] [INFO] Checking feed: https://www.stelacare.com/feed.xml
+[2026-11-25 19:29:00] [WARNING] No sitemap found. Falling back to website crawling...
+[2026-11-25 19:29:00] [INFO] Status changed to: generating_sitemap
+[2026-11-25 19:29:00] [INFO] Starting fallback crawl (Max: 100 URLs, Max depth: 2)
+[2026-11-25 19:29:00] [INFO] Crawling (depth 0): https://www.stelacare.com/
+[2026-11-25 19:29:01] [ERROR] Worker failed: Could not find or generate any URLs for this website.
+[2026-11-25 19:29:01] [INFO] Status changed to: failed

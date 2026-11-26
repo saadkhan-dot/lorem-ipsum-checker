@@ -1,0 +1,29 @@
+[2026-11-21 11:24:19] [INFO] === WORKER STARTED ===
+[2026-11-21 11:24:19] [INFO] Status changed to: detecting_sitemap
+[2026-11-21 11:24:19] [INFO] Searching for sitemaps...
+[2026-11-21 11:24:19] [INFO] Starting sitemap discovery for: https://www.stelacare.com/
+[2026-11-21 11:24:19] [INFO] Checking location: https://www.stelacare.com/
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:27] [INFO] Checking location: https://www.stelacare.com/sitemap.xml
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:29] [INFO] Checking location: https://www.stelacare.com/sitemap_index.xml
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:31] [INFO] Checking location: https://www.stelacare.com/sitemap-index.xml
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:35] [INFO] Checking location: https://www.stelacare.com/wp-sitemap.xml
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:37] [INFO] Checking location: https://www.stelacare.com/sitemap1.xml
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:41] [WARNING] No sitemap found. Falling back to website crawling...
+[2026-11-21 11:24:41] [INFO] Status changed to: generating_sitemap
+[2026-11-21 11:24:41] [INFO] Starting fallback crawl (Max: 500 URLs)
+[2026-11-21 11:24:41] [INFO] Crawling: https://www.stelacare.com/
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/sitemap_helper.php on line 272
+[2026-11-21 11:24:44] [SUCCESS] Generated sitemap with 1 URLs via crawling
+[2026-11-21 11:24:44] [INFO] Standard sitemap saved to: project_6b017f6239841_1795260258_sitemap.xml
+[2026-11-21 11:24:44] [INFO] Status changed to: checking
+[2026-11-21 11:24:44] [INFO] Starting sequential check for 'Lorem Ipsum' placeholder text...
+[2026-11-21 11:24:44] [INFO] Checking [1/1]: https://www.stelacare.com/
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/saadkhan/Downloads/LoremIpsum_checker 2/includes/checker_helper.php on line 77
+[2026-11-21 11:24:54] [INFO] Status changed to: completed
+[2026-11-21 11:24:54] [SUCCESS] All checks completed. Processed: 1, Clean: 1, Lorem Found: 0, CF Blocked: 0, Errors: 0

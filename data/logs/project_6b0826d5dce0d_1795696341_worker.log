@@ -1,0 +1,47 @@
+[2026-11-26 12:32:22] [INFO] === WORKER STARTED ===
+[2026-11-26 12:32:22] [INFO] Status changed to: detecting_sitemap
+[2026-11-26 12:32:22] [INFO] Searching for sitemaps and website URLs...
+[2026-11-26 12:32:22] [INFO] Starting sitemap discovery for: https://openreplay.com/
+[2026-11-26 12:32:22] [INFO] Checking robots.txt: https://openreplay.com/robots.txt
+[2026-11-26 12:32:22] [SUCCESS] Found 1 sitemap directive(s) in robots.txt
+[2026-11-26 12:32:22] [INFO] Checking sitemap location: https://openreplay.com/sitemap.xml
+[2026-11-26 12:32:22] [SUCCESS] Valid sitemap found at: https://openreplay.com/sitemap.xml (500 URLs)
+[2026-11-26 12:32:22] [SUCCESS] Discovered 500 URLs via sitemap
+[2026-11-26 12:32:22] [INFO] Status changed to: checking
+[2026-11-26 12:32:22] [INFO] Starting concurrent check (concurrency=5, per_host=2) for 'Lorem Ipsum' placeholder text...
+[2026-11-26 12:33:51] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:52] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/fr/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:52] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ar/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:53] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/zh/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:53] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ja/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:54] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/pt/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:54] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/es/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:33:55] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ru/solutions/size/enterprise/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:34:43] [WARNING] Lorem Ipsum found on: https://openreplay.com/tools/case-converter/
+[2026-11-26 12:34:45] [WARNING] Lorem Ipsum found on: https://openreplay.com/ar/tools/case-converter/
+[2026-11-26 12:34:45] [WARNING] Lorem Ipsum found on: https://openreplay.com/zh/tools/case-converter/
+[2026-11-26 12:34:46] [WARNING] Lorem Ipsum found on: https://openreplay.com/ja/tools/case-converter/
+[2026-11-26 12:34:48] [WARNING] Lorem Ipsum found on: https://openreplay.com/ru/tools/case-converter/
+[2026-11-26 12:35:50] [WARNING] Lorem Ipsum found on: https://openreplay.com/tools/diff-checker/
+[2026-11-26 12:35:51] [WARNING] Lorem Ipsum found on: https://openreplay.com/ar/tools/diff-checker/
+[2026-11-26 12:35:52] [WARNING] Lorem Ipsum found on: https://openreplay.com/ja/tools/diff-checker/
+[2026-11-26 12:35:52] [WARNING] Lorem Ipsum found on: https://openreplay.com/zh/tools/diff-checker/
+[2026-11-26 12:35:54] [WARNING] Lorem Ipsum found on: https://openreplay.com/ru/tools/diff-checker/
+[2026-11-26 12:35:59] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:00] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/fr/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:01] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ar/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:01] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/zh/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:02] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ja/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:03] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/pt/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:03] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/es/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:04] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ru/tools/file-drop/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:14] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:15] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/fr/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:15] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ar/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:16] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/zh/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:16] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ja/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:18] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/es/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:19] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/pt/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:19] [WARNING] ⚠ CLOUDFLARE PROTECTION on: https://openreplay.com/ru/tools/har-file-viewer/ — CLOUDFLARE PROTECTION - JavaScript challenge (HTTP 200 with JS challenge body)
+[2026-11-26 12:36:29] [INFO] Status changed to: completed
+[2026-11-26 12:36:29] [SUCCESS] All checks completed. Processed: 500, Clean: 466, Lorem Found: 10, CF Blocked: 24, JS Rendered: 0, Skipped: 0, Retries: 0, Errors: 0

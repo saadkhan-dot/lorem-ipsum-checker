@@ -1,0 +1,64 @@
+{
+    "id": "project_6b016e60d9cb4_1795255904",
+    "project_name": "test1",
+    "website_url": "https://www.lipsum.com/",
+    "sitemap_url": null,
+    "use_sitemap": true,
+    "status": "completed",
+    "created_at": "2026-11-21 10:11:44",
+    "updated_at": "2026-11-21 10:12:31",
+    "progress": {
+        "total_urls": 6,
+        "processed": 6,
+        "clean": 3,
+        "lorem_found": 3,
+        "errors": 0,
+        "percentage": 100,
+        "cf_blocked": 0
+    },
+    "results": [
+        {
+            "url": "https://www.lipsum.com/",
+            "status": "lorem_found",
+            "details": "Lorem Ipsum (28x), dolor sit amet (6x), consectetur adipiscing (1x), elit, sed do eiusmod (1x), tempor incididunt (1x), ut labore et dolore (2x), magna aliqua (1x), Ut enim ad minim (2x), quis nostrud exercitation (1x), Duis aute irure (1x), Excepteur sint occaecat (1x), nulla pariatur (2x)",
+            "checked_at": "2026-11-21 10:12:08",
+            "occurrences": 47
+        },
+        {
+            "url": "https://www.lipsum.com/donate",
+            "status": "clean",
+            "details": "Clean - No placeholder text found",
+            "checked_at": "2026-11-21 10:12:18"
+        },
+        {
+            "url": "https://www.lipsum.com/banners",
+            "status": "lorem_found",
+            "details": "Lorem Ipsum (6x), dolor sit amet (2x)",
+            "checked_at": "2026-11-21 10:12:21",
+            "occurrences": 8
+        },
+        {
+            "url": "https://www.lipsum.com/privacy",
+            "status": "lorem_found",
+            "details": "Lorem Ipsum (6x), dolor sit amet (2x)",
+            "checked_at": "2026-11-21 10:12:23",
+            "occurrences": 8
+        },
+        {
+            "url": "https://www.lipsum.com/banners.zip",
+            "status": "clean",
+            "details": "Clean - No placeholder text found",
+            "checked_at": "2026-11-21 10:12:26"
+        },
+        {
+            "url": "https://www.lipsum.com/banners.tar.gz",
+            "status": "clean",
+            "details": "Clean - No placeholder text found",
+            "checked_at": "2026-11-21 10:12:31"
+        }
+    ],
+    "sitemap_used": false,
+    "sitemap_generated": true,
+    "output_sitemap": "project_6b016e60d9cb4_1795255904_sitemap.xml",
+    "completed_at": "2026-11-21 10:12:31"
+}
