@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Ensure required PHP extensions (curl, dom, simplexml, xml) are installed and enabled
-RUN docker-php-ext-install -j"$(nproc)" curl dom simplexml xml || true
+RUN docker-php-ext-install -j"$(nproc)" curl dom simplexml xml
 RUN php -r 'foreach (["curl", "dom", "SimpleXML", "xml"] as $ext) { if (!extension_loaded($ext)) { fwrite(STDERR, "Missing PHP extension: $ext\n"); exit(1); } }'
 
 # Enable Apache modules required for .htaccess routing and security headers
@@ -34,7 +34,7 @@ COPY . /var/www/html/
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
-# Default persistent storage path (mount a Railway Volume at /data)
+# Default application data directory (override using APP_DATA_DIR)
 ENV APP_DATA_DIR=/data
 ENV PORT=8080
 
