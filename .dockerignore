@@ -1,0 +1,10 @@
+.git
+.gitignore
+.DS_Store
+data/
+tests/
+start-local.bat
+htaccess
+*.log
+.env
+.env.*

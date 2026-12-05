@@ -13,19 +13,16 @@ ini_set('log_errors', 1);
 ob_start();
 
 try {
-    // Configuration
-    if (!defined('DATA_DIR')) define('DATA_DIR', __DIR__ . '/data');
-    if (!defined('PROJECTS_DIR')) define('PROJECTS_DIR', DATA_DIR . '/projects');
-    if (!defined('LOGS_DIR')) define('LOGS_DIR', DATA_DIR . '/logs');
-    if (!defined('SITEMAPS_DIR')) define('SITEMAPS_DIR', DATA_DIR . '/sitemaps');
-    if (!defined('LOCK_DIR')) define('LOCK_DIR', DATA_DIR . '/locks');
-
-    // Initialize directories
-    foreach ([DATA_DIR, PROJECTS_DIR, LOGS_DIR, SITEMAPS_DIR, LOCK_DIR] as $dir) {
-        if (!file_exists($dir)) {
-            @mkdir($dir, 0755, true);
-        }
+    require_once __DIR__ . '/includes/auth_helper.php';
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'OPTIONS') {
+        requireHttpBasicAuth(true);
     }
+
+    require_once __DIR__ . '/includes/storage_helper.php';
+    require_once __DIR__ . '/includes/sitemap_helper.php';
+
+    // Initialize configurable persistent data directories (APP_DATA_DIR or ./data)
+    initAppDataDirectories(__DIR__);
 
     // Load configuration (make it optional)
     $config = [];
@@ -36,20 +33,16 @@ try {
         }
     }
 
-    require_once __DIR__ . '/includes/storage_helper.php';
-    require_once __DIR__ . '/includes/sitemap_helper.php';
-
     // Clean output buffer
     ob_end_clean();
 
-    // Now set headers
+    // Now set headers (same-origin policy enforced; no wildcard CORS headers)
     header('Content-Type: application/json');
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: GET, POST, DELETE');
-    header('Access-Control-Allow-Headers: Content-Type');
 
-    // Handle preflight requests
-    if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    // Handle OPTIONS requests cleanly without exposing cross-origin access or running actions
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+        http_response_code(204);
+        header('Allow: GET, POST, DELETE');
         exit(0);
     }
 
@@ -90,7 +83,7 @@ try {
 } catch (Exception $e) {
     // Clean any output
     if (ob_get_level()) ob_end_clean();
-    
+
     // Send JSON error
     header('Content-Type: application/json');
     echo json_encode([
@@ -389,7 +382,7 @@ function handleExport() {
     if (!isValidProjectId($projectId)) {
         respondError('Invalid project ID', 400);
     }
-    
+
     $projectRes = loadProjectResult($projectId);
 
     if (!$projectRes['ok']) {
@@ -476,34 +469,51 @@ function handleLogs() {
  * Start the worker using the PHP runtime that serves this project.
  */
 function startBackgroundProcess($projectId) {
-    // Keep the site's CLI and web runtimes aligned. Retain the hosted server's
-    // custom PHP path when present, otherwise use the current PHP executable.
-    $phpBinary = (PHP_OS_FAMILY !== 'Windows' && file_exists('/usr/bin/php83'))
-        ? '/usr/bin/php83'
-        : PHP_BINARY;
-    
+    // Keep the site's CLI and web runtimes aligned. When running under Apache mod_php,
+    // PHP_BINARY points to apache2 rather than the PHP CLI binary, so resolve CLI php explicitly.
+    $cliCandidates = [];
+    if (PHP_OS_FAMILY !== 'Windows') {
+        $cliCandidates[] = '/usr/bin/php83';
+        $cliCandidates[] = '/usr/local/bin/php';
+        $cliCandidates[] = '/usr/bin/php';
+    }
+    if (defined('PHP_BINDIR') && PHP_BINDIR !== '') {
+        $cliCandidates[] = rtrim(PHP_BINDIR, "/\\") . (PHP_OS_FAMILY === 'Windows' ? '\\php.exe' : '/php');
+    }
+    $phpBinary = PHP_BINARY;
+    if (stripos(basename((string)$phpBinary), 'php') !== 0) {
+        foreach ($cliCandidates as $candidate) {
+            if (file_exists($candidate) && is_executable($candidate)) {
+                $phpBinary = $candidate;
+                break;
+            }
+        }
+    } elseif (PHP_OS_FAMILY !== 'Windows' && file_exists('/usr/bin/php83')) {
+        $phpBinary = '/usr/bin/php83';
+    }
+
     // Worker script path
     $workerScript = __DIR__ . '/worker.php';
-    
+
     // Log the command for debugging
     logMessage($projectId, 'INFO', "PHP Binary: {$phpBinary}");
     logMessage($projectId, 'INFO', "Worker Script: {$workerScript}");
-    
+
     // Check if PHP binary exists
     if (!file_exists($phpBinary)) {
         logMessage($projectId, 'ERROR', 'PHP binary not found at: ' . $phpBinary);
         return false;
     }
-    
+
     // Check if worker script exists
     if (!file_exists($workerScript)) {
         logMessage($projectId, 'ERROR', 'Worker script not found at: ' . $workerScript);
         return false;
     }
-    
+
     // Make sure worker is executable
     @chmod($workerScript, 0755);
-    
+
     $logFile = LOGS_DIR . '/' . $projectId . '_worker.log';
     if (PHP_OS_FAMILY === 'Windows') {
         // XAMPP and the PHP development server run on Windows, where nohup is
@@ -528,7 +538,7 @@ function startBackgroundProcess($projectId) {
         logMessage($projectId, 'INFO', 'Starting background worker process');
         exec($command, $output, $returnVar);
     }
-    
+
     if ($returnVar !== 0) {
         logMessage($projectId, 'ERROR', 'Failed to start worker. Return code: ' . $returnVar);
         if (!empty($output)) {
@@ -536,12 +546,12 @@ function startBackgroundProcess($projectId) {
         }
         return false;
     }
-    
+
     logMessage($projectId, 'INFO', 'Background worker command executed successfully');
-    
+
     // Give the worker a moment to start
     sleep(1);
-    
+
     // Check if worker actually started by looking for its log
     $workerLog = LOGS_DIR . '/' . $projectId . '.log';
     if (file_exists($workerLog)) {
@@ -551,7 +561,7 @@ function startBackgroundProcess($projectId) {
             return true;
         }
     }
-    
+
     // If we can't confirm worker started, log it but don't fail
     logMessage($projectId, 'WARNING', 'Could not confirm worker started (log not yet written)');
     return true; // Assume it started anyway
@@ -564,12 +574,12 @@ function exportToCsv($project) {
     $safeName = preg_replace('/[^a-zA-Z0-9]/', '_', $project['project_name'] ?? $project['id']);
     header('Content-Type: text/csv');
     header('Content-Disposition: attachment; filename="' . $safeName . '_results.csv"');
-    
+
     $output = fopen('php://output', 'w');
-    
+
     // Write header
     fputcsv($output, ['URL', 'Status', 'Details', 'Occurrences', 'Checked At']);
-    
+
     // Write data
     if (!empty($project['results'])) {
         foreach ($project['results'] as $result) {
@@ -582,7 +592,7 @@ function exportToCsv($project) {
             ]);
         }
     }
-    
+
     fclose($output);
     exit;
 }
@@ -595,17 +605,17 @@ function loadRecentLogs($projectId, $limit = 50) {
         return [];
     }
     $logFile = projectLogPath($projectId);
-    
+
     if (!file_exists($logFile)) {
         return [];
     }
-    
+
     $lines = @file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     if (!$lines) return [];
-    
+
     $lines = array_reverse($lines);
     $lines = array_slice($lines, 0, $limit);
-    
+
     $logs = [];
     foreach ($lines as $line) {
         // Parse log line: [timestamp] [level] message
@@ -617,7 +627,7 @@ function loadRecentLogs($projectId, $limit = 50) {
             ];
         }
     }
-    
+
     return array_reverse($logs);
 }
 

@@ -17,17 +17,8 @@ error_reporting(E_ALL);
 set_time_limit(0);
 ini_set('memory_limit', '512M');
 
-// Configuration
-if (!defined('DATA_DIR')) define('DATA_DIR', __DIR__ . '/data');
-if (!defined('PROJECTS_DIR')) define('PROJECTS_DIR', DATA_DIR . '/projects');
-if (!defined('LOGS_DIR')) define('LOGS_DIR', DATA_DIR . '/logs');
-if (!defined('SITEMAPS_DIR')) define('SITEMAPS_DIR', DATA_DIR . '/sitemaps');
-if (!defined('LOCK_DIR')) define('LOCK_DIR', DATA_DIR . '/locks');
-
-// Ensure directories exist
-foreach ([DATA_DIR, PROJECTS_DIR, LOGS_DIR, SITEMAPS_DIR, LOCK_DIR] as $dir) {
-    if (!file_exists($dir)) @mkdir($dir, 0755, true);
-}
+// Initialize configurable persistent data directories (APP_DATA_DIR or ./data)
+initAppDataDirectories(__DIR__);
 
 // Get and strictly validate project ID
 $projectId = $argv[1] ?? null;

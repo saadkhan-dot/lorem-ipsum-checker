@@ -10,6 +10,40 @@
 define('STORAGE_JSON_FLAGS', JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 
 /**
+ * Resolve the persistent application data directory from APP_DATA_DIR or default to ./data.
+ */
+function resolveAppDataDir(?string $defaultBaseDir = null): string {
+    $envVal = getenv('APP_DATA_DIR');
+    if ($envVal === false || trim((string)$envVal) === '') {
+        $envVal = $_ENV['APP_DATA_DIR'] ?? $_SERVER['APP_DATA_DIR'] ?? '';
+    }
+    $envVal = trim((string)$envVal);
+    if ($envVal !== '') {
+        return rtrim($envVal, "/\\");
+    }
+    $base = $defaultBaseDir !== null ? rtrim($defaultBaseDir, "/\\") : dirname(__DIR__);
+    return $base . '/data';
+}
+
+/**
+ * Define data directory constants (DATA_DIR, PROJECTS_DIR, LOGS_DIR, SITEMAPS_DIR, LOCK_DIR)
+ * and ensure all required subdirectories exist.
+ */
+function initAppDataDirectories(?string $defaultBaseDir = null): void {
+    if (!defined('DATA_DIR')) define('DATA_DIR', resolveAppDataDir($defaultBaseDir));
+    if (!defined('PROJECTS_DIR')) define('PROJECTS_DIR', DATA_DIR . '/projects');
+    if (!defined('LOGS_DIR')) define('LOGS_DIR', DATA_DIR . '/logs');
+    if (!defined('SITEMAPS_DIR')) define('SITEMAPS_DIR', DATA_DIR . '/sitemaps');
+    if (!defined('LOCK_DIR')) define('LOCK_DIR', DATA_DIR . '/locks');
+
+    foreach ([DATA_DIR, PROJECTS_DIR, LOGS_DIR, SITEMAPS_DIR, LOCK_DIR] as $dir) {
+        if (!file_exists($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+    }
+}
+
+/**
  * Worker lifecycle constants.
  */
 if (!defined('WORKER_HEARTBEAT_INTERVAL')) {

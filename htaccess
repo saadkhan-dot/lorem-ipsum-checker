@@ -74,11 +74,3 @@
     ExpiresByType image/jpg "access plus 1 month"
     ExpiresByType image/jpeg "access plus 1 month"
 </IfModule>
-
-# CORS for API (if needed)
-<IfModule mod_headers.c>
-    # Allow CORS for development (remove in production or restrict to specific domains)
-    Header set Access-Control-Allow-Origin "*"
-    Header set Access-Control-Allow-Methods "GET, POST, DELETE, OPTIONS"
-    Header set Access-Control-Allow-Headers "Content-Type"
-</IfModule>
