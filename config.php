@@ -19,7 +19,7 @@ return [
         'max_depth' => 2,                    // Maximum crawl depth
         'timeout' => 30,                     // Request timeout (seconds)
         'follow_redirects' => true,          // Follow HTTP redirects
-        'verify_ssl' => false,               // Verify SSL certificates
+        'verify_ssl' => false,               // Verify SSL certificates (set true with curl.cainfo in production)
         'max_retries' => 3,                  // Bounded retry attempts for transient failures
         'retry_delay' => 2,                  // Base backoff delay (seconds)
         'max_retry_after' => 15,             // Maximum Retry-After wait honored (seconds)

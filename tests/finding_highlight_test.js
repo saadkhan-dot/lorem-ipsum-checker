@@ -126,13 +126,13 @@ function createMockEnvironment() {
     createTextNode: (t) => new MockTextNode(t),
     getElementById: (id) => elementsById[id] || null,
     querySelectorAll: () => [],
-    addEventListener: () => {},
+    addEventListener: () => { },
   };
 
   const openCalls = [];
   const win = {
-    addEventListener: () => {},
-    scrollTo: () => {},
+    addEventListener: () => { },
+    scrollTo: () => { },
     open: (url, target, features) => {
       openCalls.push({ url, target, features });
       return null;
@@ -151,7 +151,7 @@ function createMockEnvironment() {
     setTimeout,
     clearTimeout,
     setInterval: () => 0,
-    clearInterval: () => {},
+    clearInterval: () => { },
     Map,
     Set,
     URL,
@@ -317,7 +317,7 @@ test("5. Missing or empty matched_text renders readable fallback without <mark> 
 
   const jumpBtns = container.querySelectorAll((el) => el.tagName === "BUTTON" && Boolean(el.dataset.jumpKey));
   assert.strictEqual(jumpBtns.length, 1);
-  jumpBtns[0].dispatchEvent({ type: "click", preventDefault: () => {}, stopPropagation: () => {} });
+  jumpBtns[0].dispatchEvent({ type: "click", preventDefault: () => { }, stopPropagation: () => { } });
   assert.strictEqual(openCalls.length, 1);
   assert.strictEqual(openCalls[0].url, "https://example.com/fallback-page");
   assert(toastContainer.children.length >= 1, "Fallback navigation without matched text should inform the user");
@@ -356,11 +356,11 @@ test("6. Unsafe destination URL keeps finding readable and copyable while blocki
   assert.strictEqual(jumpBtns.length, 1);
   assert(jumpBtns[0].classList.contains("jump-btn-disabled"));
 
-  jumpBtns[0].dispatchEvent({ type: "click", preventDefault: () => {}, stopPropagation: () => {} });
+  jumpBtns[0].dispatchEvent({ type: "click", preventDefault: () => { }, stopPropagation: () => { } });
   assert.strictEqual(openCalls.length, 0);
   assert(toastContainer.children.length >= 1);
 
-  copyBtns[0].dispatchEvent({ type: "click", preventDefault: () => {}, stopPropagation: () => {} });
+  copyBtns[0].dispatchEvent({ type: "click", preventDefault: () => { }, stopPropagation: () => { } });
   await new Promise((r) => setTimeout(r, 0));
   assert.strictEqual(writtenClipboard[0], "Lorem ipsum");
 });
@@ -413,13 +413,13 @@ test("8. Independent Copy Text and Page Jump buttons continue operating independ
   const copyBtns = container.querySelectorAll((el) => el.tagName === "BUTTON" && Boolean(el.dataset.copyKey));
   const jumpBtns = container.querySelectorAll((el) => el.tagName === "BUTTON" && Boolean(el.dataset.jumpKey));
 
-  copyBtns[1].dispatchEvent({ type: "click", preventDefault: () => {}, stopPropagation: () => {} });
+  copyBtns[1].dispatchEvent({ type: "click", preventDefault: () => { }, stopPropagation: () => { } });
   await new Promise((r) => setTimeout(r, 0));
   assert.deepStrictEqual(writtenClipboard, ["dolor sit amet"]);
   assert(copyBtns[1].classList.contains("copy-btn-ok"));
   assert(!copyBtns[0].classList.contains("copy-btn-ok"));
 
-  jumpBtns[0].dispatchEvent({ type: "click", preventDefault: () => {}, stopPropagation: () => {} });
+  jumpBtns[0].dispatchEvent({ type: "click", preventDefault: () => { }, stopPropagation: () => { } });
   assert.strictEqual(openCalls.length, 1);
   // Updated for Checkpoint 7: context_before ("One") and context_after ("two") are included in the Text Fragment.
   assert.strictEqual(openCalls[0].url, "https://example.com/multi#:~:text=One-,Lorem%20ipsum,-two");
